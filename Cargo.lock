@@ -4221,6 +4221,7 @@ dependencies = [
  "chacha20",
  "criterion",
  "ed25519-dalek",
+ "iroh-io",
  "proptest",
  "rand 0.8.5",
  "rand_core 0.6.4",

@@ -85,6 +85,9 @@ pub mod sign;
 
 // Re-exports for convenience
 pub use error::{CoreError, CoreResult};
-pub use hybrid::{EncryptedFile, HybridEncryptor, KeyMaterial};
+pub use hybrid::{
+    EncryptedFile, HybridEncryptor, KeyMaterial, MAX_PROOF_WINDOW_BYTES, MAX_PROOF_WINDOW_GROUPS,
+    PROOF_WINDOW_GROUP_BYTES, ProofWindow, StoredRootTrust,
+};
 pub use pre::{Ciphertext, KeyPair, PreBackend, PublicKey, RecryptKey, SecretKey};
 pub use sign::{MultiSig, SigningKeys, VerifyPolicy, VerifyingKeys};

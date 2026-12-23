@@ -31,6 +31,30 @@ pub enum CoreError {
 
     #[error("Range out of bounds: requested range exceeds plaintext size {plaintext_size}")]
     RangeOutOfBounds { plaintext_size: u64 },
+
+    /// Caller-supplied length does not match the size inside trusted key material,
+    /// or the signed root does not match the root presented for this call.
+    #[error("Ciphertext metadata does not match trusted key material")]
+    MetadataMismatch,
+
+    /// The proof window is not a bounded run of whole 16 KiB groups, or the
+    /// requested slice is outside the authorized groups.
+    #[error("Proof window is outside the authorized 16 KiB group bounds")]
+    ProofWindowBounds,
+
+    #[error("Proof stream exceeds the {max} byte bound")]
+    ProofTooLarge { max: u64 },
+
+    /// A verified leaf starts at a different ciphertext offset than the
+    /// authorized group window.
+    #[error("Verified leaf offset does not match the authorized window")]
+    OffsetMismatch,
+
+    #[error("Proof does not cover the requested range")]
+    ProofCoverage,
+
+    #[error("Trailing bytes after the verified proof")]
+    TrailingProofBytes,
 }
 
 pub type CoreResult<T> = Result<T, CoreError>;

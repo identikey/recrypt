@@ -2,6 +2,11 @@
 
 mod encrypted_file;
 mod keymaterial;
+mod proof;
+pub use proof::{
+    MAX_PROOF_WINDOW_BYTES, MAX_PROOF_WINDOW_GROUPS, PROOF_WINDOW_GROUP_BYTES, ProofWindow,
+    StoredRootTrust,
+};
 
 pub use encrypted_file::EncryptedFile;
 pub use keymaterial::KeyMaterial;
@@ -641,7 +646,7 @@ mod tests {
     // Streaming tests
     // -----------------------------------------------------------------------
 
-    fn make_buf(len: usize) -> Vec<u8> {
+    pub(super) fn make_buf(len: usize) -> Vec<u8> {
         let mut buf = Vec::with_capacity(len);
         let mut state: u64 = 0xdeadbeef_cafebabe;
         for _ in 0..len {
